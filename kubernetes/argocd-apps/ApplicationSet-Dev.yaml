@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: dev
+  namespace: argocd
+spec:
+  goTemplate: true
+  generators:
+    - git:
+        repoURL: https://github.com/darylgraves/homelab.git
+        revision: dev
+        directories:
+          - path: kubernetes/apps/*
+          - path: kubernetes/infrastructure/*
+  template:
+    metadata:
+      name: 'dev-{{.path.basenameNormalized}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/darylgraves/homelab.git
+        targetRevision: dev
+        path: '{{.path.path}}'
+        helm:
+          ignoreMissingValueFiles: true
+          valueFiles:
+            - values.yaml
+            - values-dev.yaml
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'dev-{{.path.basenameNormalized}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
