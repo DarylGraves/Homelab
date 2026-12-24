@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: env-banner
-data:
-  message: {{ .Values.envMessage | default "Default" | quote }}
