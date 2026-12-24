@@ -1,0 +1,7 @@
+apiVersion: v2
+version: 1.0.0
+name: nginx
+dependencies:
+  - name: nginx-ingress
+    version: "2.9.2"
+    repository: https://helm.nginx.com/stable
