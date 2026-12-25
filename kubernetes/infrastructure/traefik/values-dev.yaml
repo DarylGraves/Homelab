@@ -6,7 +6,3 @@ traefik:
     websecure:
       port: 8443
       exposedPort: 8443
-
-  api:
-    dashboard: true
-    insecure: true 
