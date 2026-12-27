@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-plex-config
+spec:
+  storageClassName: plex-config-smb
+  resources:
+    requests:
+      storage: 100Gi
+  volumeMode: Filesystem
+  volumeName: pv-plex-config-smb
+  accessModes:
+    - ReadWriteMany
