@@ -1,5 +1,6 @@
 {
     "yaml.schemas": {
-        "https://www.schemastore.org/chart.json": "file:///home/daryl/Documents/Dev/Homelab/kubernetes/apps/nginx.yaml"
+        "https://www.schemastore.org/chart.json": "file:///home/daryl/Documents/Dev/Homelab/kubernetes/apps/nginx.yaml",
+        "kubernetes://schema/v1@persistentvolume": "file:///home/daryl/Documents/Dev/Homelab/kubernetes/apps/plex/templates/pv.yaml"
     }
 }
