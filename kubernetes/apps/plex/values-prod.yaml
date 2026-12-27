@@ -1,0 +1,13 @@
+plex-media-server:
+  pms:
+    configStorage: 50Gi
+    storageClassName: local-path
+
+  extraVolumeMounts:
+    - name: media
+      mountPath: /media
+
+  extraVolumes:
+    - name: media
+      persistentVolumeClaim:
+        claimName: pvc-plex-media

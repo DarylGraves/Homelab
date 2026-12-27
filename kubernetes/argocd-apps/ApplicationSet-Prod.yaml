@@ -8,7 +8,7 @@ spec:
   generators:
     - git:
         repoURL: https://github.com/darylgraves/homelab.git
-        revision: HEAD
+        revision: main
         directories:
           - path: kubernetes/apps/*
           - path: kubernetes/infrastructure/*
@@ -19,7 +19,7 @@ spec:
       project: default
       source:
         repoURL: https://github.com/darylgraves/homelab.git
-        targetRevision: HEAD
+        targetRevision: main
         path: '{{.path.path}}'
         helm:
           ignoreMissingValueFiles: true
