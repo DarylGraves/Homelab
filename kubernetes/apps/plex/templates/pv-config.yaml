@@ -19,7 +19,7 @@ spec:
     driver: smb.csi.k8s.io
     volumeHandle: plex-config-smb-volume
     volumeAttributes:
-      source: //192.168.0.4/containers/Plex/Config
+      source: {{ .Values.storage.config.source | quote }}
     nodeStageSecretRef:
       name: nas-creds
       namespace: default

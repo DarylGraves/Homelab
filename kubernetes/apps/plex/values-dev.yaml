@@ -1,3 +1,7 @@
+storage:
+  config:
+    source: "//192.168.0.4/containers/Plex/Config-Dev"
+  
 plex-media-server:
   pms:
     configExistingClaim: "pvc-plex-config"
