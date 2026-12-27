@@ -1,0 +1,12 @@
+plex-media-server:
+  pms:
+    configExistingClaim: "pvc-plex-config"
+
+  extraVolumeMounts:
+    - name: media
+      mountPath: /media
+
+  extraVolumes:
+    - name: media
+      persistentVolumeClaim:
+        claimName: pvc-plex-media
