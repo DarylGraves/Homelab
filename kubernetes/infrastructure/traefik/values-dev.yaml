@@ -1,22 +1,23 @@
-ports:
-  plex:
-    port: 32400
-    expose:
-      default: true
-    exposedPort: 32400
-    protocol: TCP
+traefik:
+  ports:
+    plex:
+      port: 32400
+      expose:
+        default: true
+      exposedPort: 32400
+      protocol: TCP
 
-extraObjects:
-  - apiVersion: traefik.io/v1alpha1
-    kind: IngressRouteTCP
-    metadata:
-      name: plex-32000-tcp
-      namespace: dev-plex 
-    spec:
-      entryPoints:
-        - plex
-      routes:
-        - match: HostSNI(`*`)
-          services:
-            - name: dev-plex-plex-media-server
-              port: 32400 
+  extraObjects:
+    - apiVersion: traefik.io/v1alpha1
+      kind: IngressRouteTCP
+      metadata:
+        name: plex-32000-tcp
+        namespace: dev-plex 
+      spec:
+        entryPoints:
+          - plex
+        routes:
+          - match: HostSNI(`*`)
+            services:
+              - name: dev-plex-plex-media-server
+                port: 32400 
