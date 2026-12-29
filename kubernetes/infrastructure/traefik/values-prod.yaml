@@ -1,0 +1,8 @@
+traefik:
+  ports:
+    plex:
+      port: 32400
+      expose:
+        default: true
+      exposedPort: 32400
+      protocol: TCP
