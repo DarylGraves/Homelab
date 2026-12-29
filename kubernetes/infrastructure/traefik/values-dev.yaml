@@ -1,9 +1,9 @@
 ports:
   plex:
-    port: 32000
+    port: 32400
     expose:
       default: true
-    exposedPort: 32000
+    exposedPort: 32400
     protocol: TCP
 
 extraObjects:
